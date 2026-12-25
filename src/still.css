@@ -1,0 +1,8 @@
+/* The well as pictures (createStill.ts): under the canvas, which takes over from them with the same drawing when the live well is ready */
+#still { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; }
+#still .sky { position: absolute; }
+#still img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; }
+#still .late img { transition: opacity .35s linear, visibility .35s; }
+.flatview #still, .flatview #first { display: none; }
+/* blurred shadows are redrawn on the processor when there is no graphics chip */
+.weak .cap { box-shadow: 0 5px 0 var(--coral); }

@@ -1,0 +1,90 @@
+/* the "Read more" pages: headline numbers, then the story with the facts and the one hard decision beside it.
+   Sizes are in em so that page.ts can set --k and shrink a long story a little to fit the screen. */
+.more .hd > div:first-child { display: contents; }
+.more .hd .one { grid-column: 1 / 3; grid-row: 2; }
+.key, .tale { font-size: calc(1rem * var(--k, 1)); }
+.key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5em 1.6em; margin-top: .7em; padding: .6em 0 .55em; border: solid rgba(255, 201, 60, .45); border-width: 1.5px 0; }
+.key > div { display: flex; flex-direction: column; }
+.key dd { font: 400 1.95em/1.1 var(--display); color: var(--gold); }
+.key dt { font-weight: 600; line-height: 1.28; }
+.tale { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.1em; margin-top: .8em; }
+.bit + .bit { margin-top: .6em; }
+.bit h3 { font-size: 1.28em; line-height: 1.25; margin-bottom: .1em; }
+.bit p, .bit li { font-size: 1.04em; line-height: 1.4; }
+.bit li { position: relative; padding-left: 1.1em; }
+.bit li + li { margin-top: .22em; }
+.bit li::before { content: ""; position: absolute; left: .1em; top: .52em; width: .4em; height: .4em; background: var(--gold); transform: rotate(45deg); }
+.bit b { font-weight: 700; color: #fff; }
+.bit a, .tale aside a { color: var(--gold); }
+.tale aside dl > div { font-size: 1.04em; line-height: 1.36; }
+.tale aside dl > div + div { margin-top: .22em; }
+.tale aside dt { display: inline; margin-right: .5em; color: var(--mint); font-weight: 600; }
+.tale aside dd { display: inline; font-weight: 600; }
+.tale .note { margin-top: .75em; }
+/* a soft shade on the water, so that nothing behind a long text competes with it */
+.reading::before { content: ""; position: absolute; z-index: -1; inset: 2.4rem 2.6rem; border-radius: 2rem; background: rgba(4, 36, 60, .4); box-shadow: 0 0 2.2rem 1.9rem rgba(4, 36, 60, .4); pointer-events: none; }
+.flatview .reading::before { display: none; }
+@media (max-width: 860px) {
+  .tale { grid-template-columns: minmax(0, 1fr); gap: .9em; }
+}
+.phone .key { gap: .7em; padding: .55em 0; }
+.phone .key dd { font-size: min(1.36rem, 5.2vw); }
+.phone .key dt { font-size: .92em; line-height: 1.24; }
+.phone .bit + .bit, .phone .tale .note { margin-top: .85em; }
+.phone .bit p, .phone .bit li, .phone .tale aside dl > div { font-size: 1.05em; line-height: 1.44; }
+.phone .bit li + li { margin-top: .35em; }
+.phone .reading::before { inset: 1.3rem 1.1rem; }
+.short .key { margin-top: .4em; padding: .35em 0; }
+.short .key dd { font-size: 1.4em; }
+.short .key dt { font-size: .94em; }
+.short .tale { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.4em; margin-top: .5em; }
+.short .bit h3 { font-size: 1.14em; }
+.short .bit p, .short .bit li, .short .tale aside dl > div { font-size: .98em; line-height: 1.36; }
+.short .reading::before { inset: 1.2rem 1.3rem; }
+
+/* the home page has four numbers */
+.proof { gap: 1rem 1.7rem; }
+.proof > div { flex: 0 1 auto; max-width: 10.4em; }
+.phone .proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1rem; }
+.phone .proof > div { max-width: none; }
+
+/* what a project won, or which years it was for, beside its name */
+.best b { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; }
+.best .tag { font: 600 1.06rem/1.1 'Mukta', sans-serif; color: var(--gold); white-space: nowrap; }
+.small .best b { column-gap: .6rem; }
+.small .best .tag { font-size: .98rem; }
+
+/* no scroll bars: the page scrolls as before, and the arch below the pool says when there is more to read */
+html, #paper, #top nav { scrollbar-width: none; }
+html::-webkit-scrollbar, #paper::-webkit-scrollbar, #top nav::-webkit-scrollbar { display: none; }
+
+/* a golden pointer. It is an ordinary system pointer with its own picture, so it never lags, on any machine */
+:root {
+  --arrow: url(./cursor/arrow.png) 4 3, auto;
+  --hand: url(./cursor/hand.png) 11 3, pointer;
+}
+@supports (cursor: image-set(url("a.png") 1x) 1 1, auto) {
+  :root {
+    --arrow: image-set(url(./cursor/arrow.png) 1x, url(./cursor/arrow@2x.png) 2x, url(./cursor/arrow@3x.png) 3x) 4 3, auto;
+    --hand: image-set(url(./cursor/hand.png) 1x, url(./cursor/hand@2x.png) 2x, url(./cursor/hand@3x.png) 3x) 11 3, pointer;
+  }
+}
+html { cursor: var(--arrow); }
+a[href], button { cursor: var(--hand); }
+
+/* a low window: a slimmer menu, so that the names along the top of the baori are in the clear, and less air between the words, so that they fit without scrolling */
+@media (max-height: 700px) and (min-width: 601px) {
+  #top { top: 8px; }
+  .cap { height: 44px; }
+  #top nav > :not(i), .side > *, #here { height: 34px; }
+  .plate { padding-top: 1.1rem; padding-bottom: .9rem; }
+  h2 { margin-bottom: .6rem; }
+  .best { row-gap: 1rem; }
+  .key { margin-top: .5em; padding: .5em 0 .45em; }
+  .tale { margin-top: .65em; }
+}
+
+/* the names on the walls of the baori (App.tsx, carve() in page.ts): real text over the carved panels */
+#names a { position: fixed; left: 0; top: 0; z-index: 1; text-align: center; color: #ffeed6; font: 400 1rem/1 var(--display); white-space: nowrap; text-decoration: none; text-shadow: 0 .05em 0 rgba(12, 3, 30, .8); transition: color .2s; }
+#names a[hidden] { display: none; }
+#names a:hover { color: var(--gold); }

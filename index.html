@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" class="wait"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sarthak Trivedi</title>
+<meta name="description" content="Sarthak Trivedi is a software engineer who builds web platforms and AI systems that people actually use.">
+<meta name="theme-color" content="#54297a">
+<!-- The first look: the baori out of focus (vite.config.ts puts it into #first). The page comes up over it once, all together, as soon as page.ts takes "wait" away -->
+<style>
+html{background:#54297a}
+#first{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;overflow:hidden}
+#first i{position:absolute;background-size:100% 100%}
+#root{transition:opacity .4s}
+.wait #root{opacity:0}
+</style>
+</head>
+<body>
+<div id="first" aria-hidden="true"><i></i></div>
+<!-- first look -->
+<noscript><p style="position:relative;max-width:34em;margin:12vh auto;padding:0 24px;font:500 20px/1.5 system-ui,sans-serif;color:#fff3e0">Sarthak Trivedi, software engineer. This page needs JavaScript. You can also find me on <a style="color:#ffc24a" href="https://github.com/CodeThread386">GitHub</a> or write to <a style="color:#ffc24a" href="mailto:sarthaktrivedi386@gmail.com">sarthaktrivedi386@gmail.com</a>.</p></noscript>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body></html>

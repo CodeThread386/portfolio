@@ -1,0 +1,23 @@
+/* 1440p and 4K monitors at 100% scaling: everything grows with the screen instead of stopping at 1080p sizes.
+   The rem values equal the pixel values in site.css at its 20px ceiling. */
+@media (min-width: 2200px) and (min-height: 1200px) {
+  :root { font-size: min(1.0417vw, 1.852vh); }
+  #top { top: .6rem; gap: .6rem; }
+  .cap { height: 2.6rem; gap: 1.3rem; padding: 0 .35rem 0 1.2rem; }
+  .side { gap: 0; padding: 0 .35rem; }
+  #top nav > :not(i), .side > * { height: 2rem; padding: 0 .85rem; }
+  #here { height: 2rem; }
+  .btns button { min-height: 2rem; }
+  .go > * { min-height: 2.3rem; }
+  .btns .ar { width: 2rem; }
+  #paper { width: 43rem; }
+  #paper .bar button { min-height: 2rem; }
+}
+
+/* the press of a finger or a button: a change of shade, and nothing moves */
+.plate a, .plate button, #top a, #top button { -webkit-tap-highlight-color: transparent; }
+.btns button, .go > *, .also a, #top nav > a, .side > * { transition: background .2s, color .2s; }
+.btns button:active, .go > *:active, .plate a:active i { background: #f0b429; }
+
+/* "Data and cloud" is a hair wider than its column on phones */
+.phone .four h3 { font-size: min(1.36rem, 5.2vw); }
